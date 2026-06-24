@@ -1,0 +1,11 @@
+# Telegram MTProto client (reads full channel history + live monitoring)
+Telethon>=1.36,<2.0
+
+# Voice-note transcription (OpenAI Whisper API)
+openai>=1.40
+
+# GEX content analysis (Claude)
+anthropic>=0.40
+
+# Config
+python-dotenv>=1.0

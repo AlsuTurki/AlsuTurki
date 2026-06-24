@@ -1,0 +1,24 @@
+# Secrets & session
+.env
+*.session
+*.session-journal
+
+# Data (downloaded media, db, transcripts)
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
