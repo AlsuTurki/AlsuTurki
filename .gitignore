@@ -9,6 +9,11 @@ data/
 *.sqlite
 *.sqlite3
 
+# pdftrack: rendered page images, generated links, source deck
+pdftrack/static/pages/
+out/
+*.pdf
+
 # Python
 __pycache__/
 *.py[cod]

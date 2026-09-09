@@ -1,0 +1,5 @@
+# Web viewer + tracking for the credentials deck
+flask>=3.0
+gunicorn>=22.0
+# PDF -> page images (render step only)
+pymupdf>=1.24

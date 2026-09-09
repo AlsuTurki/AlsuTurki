@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Dashboard{% endblock %} · CARVED deck</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0b0b; color: #eee; padding: 28px 24px 60px;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; }
+  a { color: #fff; }
+  h1 { font-size: 20px; font-weight: 600; letter-spacing: .02em; margin: 0 0 4px; }
+  h2 { font-size: 14px; font-weight: 600; color: #aaa; letter-spacing: .1em; text-transform: uppercase; margin: 36px 0 12px; }
+  .sub { color: #888; margin-bottom: 20px; }
+  .wordmark { font-weight: 600; letter-spacing: .28em; font-size: 13px; color: #888; margin-bottom: 18px; }
+  .stats { display: flex; gap: 14px; flex-wrap: wrap; margin: 18px 0 8px; }
+  .stat { background: #161616; border: 1px solid #262626; border-radius: 10px; padding: 12px 16px; min-width: 130px; }
+  .stat b { display: block; font-size: 22px; font-weight: 600; }
+  .stat span { color: #888; font-size: 12px; }
+  .wrap { overflow-x: auto; border: 1px solid #262626; border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #1f1f1f; }
+  th { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: .08em; background: #111; position: sticky; top: 0; }
+  tr:hover td { background: #141414; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .muted { color: #666; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #1f1f1f; color: #bbb; }
+  .pill.hot { background: #1f3b23; color: #8fe0a0; }
+  .pill.warm { background: #3a2f16; color: #e6c27a; }
+  .bars { display: flex; gap: 2px; align-items: flex-end; height: 90px;
+    background: #111; border: 1px solid #262626; border-radius: 10px; padding: 10px; }
+  .bars i { flex: 1 1 0; min-width: 2px; }
+  .bars i { display: block; background: #3a3a3a; border-radius: 1px; min-height: 1px; }
+  .bars i.on { background: #fff; }
+  .bars i:hover { background: #8fe0a0; }
+  .legend { color: #666; font-size: 12px; margin-top: 6px; }
+  .thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+  .thumb { width: 180px; }
+  .thumb img { width: 100%; border-radius: 6px; border: 1px solid #262626; display: block; }
+  .thumb div { font-size: 12px; color: #aaa; margin-top: 4px; }
+  code { background: #1a1a1a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  .btn { display: inline-block; padding: 7px 12px; border: 1px solid #444; border-radius: 8px; color: #fff; text-decoration: none; font-size: 13px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wordmark">CARVED · DECK TRACKING</div>
+{% block body %}{% endblock %}
+</body>
+</html>

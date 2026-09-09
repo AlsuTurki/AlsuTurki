@@ -1,0 +1,67 @@
+{% extends "_base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<div class="row" style="justify-content: space-between">
+  <div>
+    <h1>Who opened the deck</h1>
+    <div class="sub">{{ m.pages }} pages · bots and link previews excluded · times in UTC</div>
+  </div>
+  <div class="row">
+    <a class="btn" href="/d/public" target="_blank">Public link</a>
+    <a class="btn" href="/dashboard.csv">Export CSV</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>{{ rows|length }}</b><span>contacts</span></div>
+  <div class="stat"><b>{{ opened }}</b><span>opened</span></div>
+  <div class="stat"><b>{{ rows|sum(attribute='visits') }}</b><span>total opens</span></div>
+  <div class="stat"><b>{{ (rows|sum(attribute='seconds') / 60)|round(0)|int }}</b><span>minutes read</span></div>
+  <div class="stat"><b>{{ rows|sum(attribute='whatsapp') + rows|sum(attribute='email') }}</b><span>button clicks</span></div>
+</div>
+
+<h2>Contacts</h2>
+<div class="wrap">
+<table>
+  <tr>
+    <th>Name</th><th>Company</th><th>Status</th>
+    <th class="num">Opens</th><th>First open</th><th>Last open</th>
+    <th class="num">Time</th><th class="num">Pages read</th><th class="num">Reached</th>
+    <th class="num">WhatsApp</th><th class="num">Email</th><th>Link</th>
+  </tr>
+  {% for r in rows %}
+  <tr>
+    <td><a href="/dashboard/{{ r.token }}">{{ r.name }}</a></td>
+    <td class="muted">{{ r.company or '' }}</td>
+    <td>
+      {% if r.whatsapp or r.email %}<span class="pill hot">replied</span>
+      {% elif r.visits and r.seconds >= 60 %}<span class="pill warm">read</span>
+      {% elif r.visits %}<span class="pill">opened</span>
+      {% elif r.previews %}<span class="pill muted">delivered</span>
+      {% else %}<span class="pill muted">not opened</span>{% endif %}
+    </td>
+    <td class="num">{{ r.visits }}</td>
+    <td class="muted">{{ r.first_open|ts }}</td>
+    <td class="muted">{{ r.last_open|ts }}</td>
+    <td class="num">{{ r.seconds|dur }}</td>
+    <td class="num">{{ r.pages_read }} / {{ m.pages }}</td>
+    <td class="num">p.{{ r.furthest_page }}</td>
+    <td class="num">{{ r.whatsapp }}</td>
+    <td class="num">{{ r.email }}</td>
+    <td><code>{{ cfg.base_url }}/d/{{ r.token }}</code></td>
+  </tr>
+  {% endfor %}
+  {% if not rows %}<tr><td colspan="12" class="muted">No contacts yet. Run <code>python -m pdftrack.contacts contacts.csv</code>.</td></tr>{% endif %}
+</table>
+</div>
+
+<h2>Attention per page (all contacts)</h2>
+<div class="bars">
+  {% for i in range(1, m.pages + 1) %}
+    {% set t = totals|selectattr('page', 'equalto', i)|list %}
+    {% set s = t[0].seconds if t else 0 %}
+    <i title="Page {{ i }}: {{ s|dur }} across {{ t[0].visits if t else 0 }} opens" style="height: {{ (100 * s / max_secs)|round(1) }}%"></i>
+  {% endfor %}
+</div>
+<div class="legend">Page 1 → {{ m.pages }}. Bar height = total seconds spent on that page. Hover for numbers.</div>
+{% endblock %}

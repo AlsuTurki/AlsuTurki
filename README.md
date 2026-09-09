@@ -117,3 +117,12 @@ connected and keeps enriching the database.
   controls. Use the collected content for your own analysis.
 - Keep `.env` and the `*.session` file private — the session grants access to
   your Telegram account. Both are git-ignored.
+
+---
+
+## pdftrack — credentials deck as a tracked website
+
+A second, independent tool lives in [`pdftrack/`](pdftrack/README.md): it turns
+the CARVED credentials PDF into a mobile-friendly web page with one private link
+per contact, and a dashboard that shows who opened it, how many times, how long,
+and which pages they read. Made for WhatsApp outreach. See `pdftrack/README.md`.

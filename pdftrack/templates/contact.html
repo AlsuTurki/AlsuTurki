@@ -1,0 +1,63 @@
+{% extends "_base.html" %}
+{% block title %}{{ contact.name }}{% endblock %}
+{% block body %}
+<div><a href="/dashboard" class="muted">← All contacts</a></div>
+<h1 style="margin-top:12px">{{ contact.name }}</h1>
+<div class="sub">{{ contact.company or '' }}{% if contact.phone %} · +{{ contact.phone }}{% endif %} · <code>{{ cfg.base_url }}/d/{{ contact.token }}</code></div>
+
+<div class="stats">
+  <div class="stat"><b>{{ visits|length }}</b><span>opens</span></div>
+  <div class="stat"><b>{{ visits|sum(attribute='seconds')|dur }}</b><span>total time</span></div>
+  <div class="stat"><b>{{ by_page|length }} / {{ m.pages }}</b><span>pages seen</span></div>
+  <div class="stat"><b>{{ events|selectattr('action','in',['whatsapp','email'])|list|length }}</b><span>button clicks</span></div>
+</div>
+
+<h2>Time per page</h2>
+<div class="bars">
+  {% for i in range(1, m.pages + 1) %}
+    {% set p = by_page.get(i) %}
+    <i class="{{ 'on' if p and p.seconds >= 3 else '' }}" title="Page {{ i }}: {{ (p.seconds if p else 0)|dur }}"
+       style="height: {{ (100 * (p.seconds if p else 0) / max_secs)|round(1) }}%"></i>
+  {% endfor %}
+</div>
+<div class="legend">White = 3 seconds or more on the page. Hover for exact time.</div>
+
+{% if top %}
+<h2>Pages they spent the most time on</h2>
+<div class="thumbs">
+  {% for p in top %}
+  <div class="thumb">
+    <img src="/static/pages/p{{ '%03d' % p.page }}.jpg" loading="lazy" alt="Page {{ p.page }}">
+    <div>Page {{ p.page }} · {{ p.seconds|dur }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<h2>Opens</h2>
+<div class="wrap">
+<table>
+  <tr><th>Started</th><th>Last seen</th><th class="num">Time</th><th class="num">Pages</th><th>Device</th><th>IP</th></tr>
+  {% for v in visits %}
+  <tr>
+    <td>{{ v.started_at|ts }}</td><td class="muted">{{ v.last_seen|ts }}</td>
+    <td class="num">{{ v.seconds|dur }}</td><td class="num">{{ v.pages_read }}</td>
+    <td class="muted" title="{{ v.user_agent }}">{{ v.user_agent[:70] }}{% if v.user_agent|length > 70 %}…{% endif %}</td>
+    <td class="muted">{{ v.ip }}</td>
+  </tr>
+  {% endfor %}
+  {% if not visits %}<tr><td colspan="6" class="muted">Not opened yet.</td></tr>{% endif %}
+</table>
+</div>
+
+<h2>Clicks and previews</h2>
+<div class="wrap">
+<table>
+  <tr><th>When</th><th>Action</th><th>Device</th></tr>
+  {% for e in events %}
+  <tr><td>{{ e.ts|ts }}</td><td>{{ e.action }}</td><td class="muted">{{ e.user_agent[:80] }}</td></tr>
+  {% endfor %}
+  {% if not events %}<tr><td colspan="3" class="muted">Nothing yet.</td></tr>{% endif %}
+</table>
+</div>
+{% endblock %}
